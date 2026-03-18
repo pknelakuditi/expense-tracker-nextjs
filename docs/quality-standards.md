@@ -70,6 +70,10 @@ If any of these are not run, document why.
 - Update `docs/decisions.md` when a meaningful architectural decision is made
 - Update `prompt-log.md` for substantive prompts and resulting commits
 - Keep branch-analysis documents current if they drive future decisions
+- Preserve project-specific collaboration preferences in shared repo docs so future sessions and different models can follow them
+- Before committing, suggest a better prompt when one is available
+- Before committing, ask whether the improved prompt should be documented in `prompt-log.md` instead of the user's original wording
+- If the user says yes, record the improved prompt as the adopted prompt in `prompt-log.md` before creating the commit
 
 ## Commit Standards
 

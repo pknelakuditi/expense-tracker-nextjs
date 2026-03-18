@@ -325,3 +325,23 @@ Resulting commit(s):
 Better prompt:
 
 - "Scaffold a shared documentation system in the repo with `README.md`, `docs/architecture.md`, `docs/decisions.md`, `docs/runbook.md`, `docs/roadmap.md`, `docs/quality-standards.md`, and `prompt-log.md`, prefilled from the current application and branch history."
+
+### 2026-03-18
+
+Adopted logged prompt:
+
+> Persist this workflow preference in the repo's shared documentation so future sessions and any model working on this project will follow it before commits.
+
+Original prompt:
+
+> Also, make sure to add this so that in future sessions you will remember my prefences from this session for this project
+>
+> commit it using better prompt
+
+Resulting commit(s):
+
+- Pending commit in current working tree
+
+Better prompt:
+
+- "Persist this workflow preference in the repo's shared documentation so future sessions and any model working on this project will follow it before commits."
