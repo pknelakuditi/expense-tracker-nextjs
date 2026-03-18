@@ -1,19 +1,15 @@
-import { Expense } from "@/lib/types";
-
 type TopBarProps = {
-  onExport: (expenses: Expense[]) => void;
-  expenses: Expense[];
   allExpensesCount: number;
   onSeedSampleExpenses: () => void;
   onClearExpenses: () => void;
+  onOpenCloudExport: () => void;
 };
 
 export const TopBar = ({
-  onExport,
-  expenses,
   allExpensesCount,
   onSeedSampleExpenses,
-  onClearExpenses
+  onClearExpenses,
+  onOpenCloudExport
 }: TopBarProps) => {
   const handleClearExpenses = () => {
     if (window.confirm("Delete all saved expenses? This action cannot be undone.")) {
@@ -39,11 +35,11 @@ export const TopBar = ({
         ) : null}
         <button
           type="button"
-          onClick={() => onExport(expenses)}
+          onClick={onOpenCloudExport}
           className="rounded-xl bg-accent-600 px-4 py-2 text-sm font-medium text-white transition hover:bg-accent-500 disabled:cursor-not-allowed disabled:bg-slate-300"
-          disabled={!expenses.length}
+          disabled={!allExpensesCount}
         >
-          Export CSV
+          Open Cloud Hub
         </button>
         <button
           type="button"

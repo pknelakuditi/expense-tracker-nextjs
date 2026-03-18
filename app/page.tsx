@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { BudgetCard } from "@/components/BudgetCard";
+import { CloudExportHub } from "@/components/CloudExportHub";
 import { ExpenseCharts } from "@/components/ExpenseCharts";
 import { ExpenseFiltersPanel } from "@/components/ExpenseFilters";
 import { ExpenseForm } from "@/components/ExpenseForm";
@@ -10,10 +11,10 @@ import { SummaryCards } from "@/components/SummaryCards";
 import { TopBar } from "@/components/TopBar";
 import { useExpenses } from "@/hooks/useExpenses";
 import { Expense } from "@/lib/types";
-import { downloadCsv } from "@/lib/utils";
 
 export default function HomePage() {
   const [editingExpense, setEditingExpense] = useState<Expense | null>(null);
+  const [isCloudExportOpen, setIsCloudExportOpen] = useState(false);
 
   const {
     expenses,
@@ -60,11 +61,10 @@ export default function HomePage() {
     <main className="min-h-screen bg-slate-100">
       <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
         <TopBar
-          onExport={downloadCsv}
-          expenses={filteredExpenses}
           allExpensesCount={expenses.length}
           onSeedSampleExpenses={handleSeedSampleExpenses}
           onClearExpenses={handleClearExpenses}
+          onOpenCloudExport={() => setIsCloudExportOpen(true)}
         />
 
         {loading ? (
@@ -120,6 +120,12 @@ export default function HomePage() {
           </div>
         ) : null}
       </div>
+
+      <CloudExportHub
+        expenses={expenses}
+        isOpen={isCloudExportOpen}
+        onClose={() => setIsCloudExportOpen(false)}
+      />
     </main>
   );
 }
