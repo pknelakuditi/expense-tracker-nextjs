@@ -345,3 +345,23 @@ Resulting commit(s):
 Better prompt:
 
 - "Persist this workflow preference in the repo's shared documentation so future sessions and any model working on this project will follow it before commits."
+
+### 2026-03-18
+
+Adopted logged prompt:
+
+> Commit the `docs/architecture.md` cleanup as a focused documentation change reflecting the current `master` branch only.
+
+Original prompt:
+
+> update the architecture to delete export architecture since we deleted all those branches
+>
+> commit it
+
+Resulting commit(s):
+
+- Pending commit in current working tree
+
+Better prompt:
+
+- "Commit the `docs/architecture.md` cleanup as a focused documentation change reflecting the current `master` branch only."
