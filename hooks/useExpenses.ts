@@ -2,25 +2,29 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { Expense, ExpenseCategory, ExpenseFilters, ExpenseInput } from "@/lib/types";
-import { getStoredExpenses, setStoredExpenses } from "@/lib/storage";
-import { getMonthKey } from "@/lib/utils";
+import { getStoredBudget, getStoredExpenses, setStoredBudget, setStoredExpenses } from "@/lib/storage";
+import { generateSampleExpenses, getMonthKey, sortExpenses } from "@/lib/utils";
 
 const defaultFilters: ExpenseFilters = {
   query: "",
   category: "All",
   startDate: "",
-  endDate: ""
+  endDate: "",
+  sortBy: "date",
+  sortOrder: "desc"
 };
 
 export const useExpenses = () => {
   const [expenses, setExpenses] = useState<Expense[]>([]);
   const [filters, setFilters] = useState<ExpenseFilters>(defaultFilters);
+  const [monthlyBudget, setMonthlyBudget] = useState(2000);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
     try {
       setExpenses(getStoredExpenses());
+      setMonthlyBudget(getStoredBudget());
       setError(null);
     } catch (loadError) {
       setError(loadError instanceof Error ? loadError.message : "Failed to load expenses.");
@@ -34,6 +38,12 @@ export const useExpenses = () => {
       setStoredExpenses(expenses);
     }
   }, [expenses, loading]);
+
+  useEffect(() => {
+    if (!loading) {
+      setStoredBudget(monthlyBudget);
+    }
+  }, [loading, monthlyBudget]);
 
   const upsertExpense = (input: ExpenseInput, editingId?: string) => {
     const timestamp = new Date().toISOString();
@@ -73,30 +83,62 @@ export const useExpenses = () => {
     setExpenses((previous) => previous.filter((expense) => expense.id !== expenseId));
   };
 
+  const duplicateExpense = (expenseId: string) => {
+    setExpenses((previous) => {
+      const targetExpense = previous.find((expense) => expense.id === expenseId);
+
+      if (!targetExpense) {
+        return previous;
+      }
+
+      const timestamp = new Date().toISOString();
+      const duplicate: Expense = {
+        ...targetExpense,
+        id: crypto.randomUUID(),
+        date: new Date().toISOString().slice(0, 10),
+        createdAt: timestamp,
+        updatedAt: timestamp
+      };
+
+      return [duplicate, ...previous];
+    });
+  };
+
+  const clearExpenses = () => {
+    setExpenses([]);
+  };
+
+  const seedSampleExpenses = () => {
+    setExpenses(generateSampleExpenses());
+  };
+
   const filteredExpenses = useMemo(() => {
     const query = filters.query.trim().toLowerCase();
 
-    return expenses
-      .filter((expense) => {
-        if (filters.category !== "All" && expense.category !== filters.category) {
-          return false;
-        }
+    return sortExpenses(
+      expenses
+        .filter((expense) => {
+          if (filters.category !== "All" && expense.category !== filters.category) {
+            return false;
+          }
 
-        if (filters.startDate && expense.date < filters.startDate) {
-          return false;
-        }
+          if (filters.startDate && expense.date < filters.startDate) {
+            return false;
+          }
 
-        if (filters.endDate && expense.date > filters.endDate) {
-          return false;
-        }
+          if (filters.endDate && expense.date > filters.endDate) {
+            return false;
+          }
 
-        if (query && !expense.description.toLowerCase().includes(query)) {
-          return false;
-        }
+          if (query && !`${expense.description} ${expense.category}`.toLowerCase().includes(query)) {
+            return false;
+          }
 
-        return true;
-      })
-      .sort((a, b) => b.date.localeCompare(a.date));
+          return true;
+        }),
+      filters.sortBy,
+      filters.sortOrder
+    );
   }, [expenses, filters]);
 
   const summary = useMemo(() => {
@@ -124,25 +166,38 @@ export const useExpenses = () => {
     );
 
     const topCategory = Object.entries(categoryTotals).sort((a, b) => b[1] - a[1])[0];
+    const largestExpense = [...filteredExpenses].sort((a, b) => b.amount - a.amount)[0] ?? null;
+    const averageExpense = filteredExpenses.length ? totalSpending / filteredExpenses.length : 0;
+    const remainingBudget = monthlyBudget - monthlySpending;
+    const budgetProgress = monthlyBudget > 0 ? Math.min((monthlySpending / monthlyBudget) * 100, 100) : 0;
 
     return {
       totalSpending,
       monthlySpending,
       categoryTotals,
       topCategory: topCategory && topCategory[1] > 0 ? topCategory : null,
-      expenseCount: filteredExpenses.length
+      expenseCount: filteredExpenses.length,
+      largestExpense,
+      averageExpense,
+      remainingBudget,
+      budgetProgress
     };
-  }, [filteredExpenses]);
+  }, [filteredExpenses, monthlyBudget]);
 
   return {
     expenses,
     filteredExpenses,
     filters,
     setFilters,
+    monthlyBudget,
+    setMonthlyBudget,
     summary,
     loading,
     error,
     upsertExpense,
-    deleteExpense
+    deleteExpense,
+    duplicateExpense,
+    clearExpenses,
+    seedSampleExpenses
   };
 };

@@ -1,6 +1,7 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useState } from "react";
+import { BudgetCard } from "@/components/BudgetCard";
 import { ExpenseCharts } from "@/components/ExpenseCharts";
 import { ExpenseFiltersPanel } from "@/components/ExpenseFilters";
 import { ExpenseForm } from "@/components/ExpenseForm";
@@ -15,17 +16,21 @@ export default function HomePage() {
   const [editingExpense, setEditingExpense] = useState<Expense | null>(null);
 
   const {
+    expenses,
     filteredExpenses,
     filters,
     setFilters,
+    monthlyBudget,
+    setMonthlyBudget,
     summary,
     loading,
     error,
     upsertExpense,
-    deleteExpense
+    deleteExpense,
+    duplicateExpense,
+    clearExpenses,
+    seedSampleExpenses
   } = useExpenses();
-
-  const filteredWithMemo = useMemo(() => filteredExpenses, [filteredExpenses]);
 
   const handleSubmit = (input: { date: string; amount: string; category: Expense["category"]; description: string }, editingId?: string) => {
     upsertExpense(input, editingId);
@@ -41,10 +46,26 @@ export default function HomePage() {
     }
   };
 
+  const handleSeedSampleExpenses = () => {
+    setEditingExpense(null);
+    seedSampleExpenses();
+  };
+
+  const handleClearExpenses = () => {
+    setEditingExpense(null);
+    clearExpenses();
+  };
+
   return (
     <main className="min-h-screen bg-slate-100">
       <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
-        <TopBar onExport={downloadCsv} expenses={filteredWithMemo} />
+        <TopBar
+          onExport={downloadCsv}
+          expenses={filteredExpenses}
+          allExpensesCount={expenses.length}
+          onSeedSampleExpenses={handleSeedSampleExpenses}
+          onClearExpenses={handleClearExpenses}
+        />
 
         {loading ? (
           <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-soft">
@@ -63,9 +84,19 @@ export default function HomePage() {
               monthlySpending={summary.monthlySpending}
               topCategory={summary.topCategory}
               expenseCount={summary.expenseCount}
+              averageExpense={summary.averageExpense}
+              largestExpense={summary.largestExpense}
             />
 
-            <ExpenseCharts expenses={filteredWithMemo} />
+            <BudgetCard
+              monthlyBudget={monthlyBudget}
+              monthlySpending={summary.monthlySpending}
+              remainingBudget={summary.remainingBudget}
+              budgetProgress={summary.budgetProgress}
+              onUpdateBudget={setMonthlyBudget}
+            />
+
+            <ExpenseCharts expenses={filteredExpenses} />
 
             <div className="grid grid-cols-1 gap-4 xl:grid-cols-3">
               <div className="xl:col-span-1">
@@ -80,7 +111,12 @@ export default function HomePage() {
               </div>
             </div>
 
-            <ExpenseList expenses={filteredWithMemo} onEdit={setEditingExpense} onDelete={handleDelete} />
+            <ExpenseList
+              expenses={filteredExpenses}
+              onEdit={setEditingExpense}
+              onDelete={handleDelete}
+              onDuplicate={duplicateExpense}
+            />
           </div>
         ) : null}
       </div>

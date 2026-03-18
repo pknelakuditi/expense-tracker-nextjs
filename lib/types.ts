@@ -31,4 +31,10 @@ export type ExpenseFilters = {
   category: ExpenseCategory | "All";
   startDate: string;
   endDate: string;
+  sortBy: ExpenseSortField;
+  sortOrder: SortOrder;
 };
+
+export type ExpenseSortField = "date" | "amount" | "category" | "description";
+
+export type SortOrder = "asc" | "desc";

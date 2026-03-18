@@ -6,9 +6,10 @@ type ExpenseListProps = {
   expenses: Expense[];
   onEdit: (expense: Expense) => void;
   onDelete: (expenseId: string) => void;
+  onDuplicate: (expenseId: string) => void;
 };
 
-export const ExpenseList = ({ expenses, onEdit, onDelete }: ExpenseListProps) => {
+export const ExpenseList = ({ expenses, onEdit, onDelete, onDuplicate }: ExpenseListProps) => {
   return (
     <Card title="Expenses">
       {expenses.length === 0 ? (
@@ -40,6 +41,13 @@ export const ExpenseList = ({ expenses, onEdit, onDelete }: ExpenseListProps) =>
                         className="rounded-lg border border-slate-300 px-3 py-1.5 text-xs font-medium text-slate-700 transition hover:bg-slate-50"
                       >
                         Edit
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => onDuplicate(expense.id)}
+                        className="rounded-lg border border-sky-300 px-3 py-1.5 text-xs font-medium text-sky-700 transition hover:bg-sky-50"
+                      >
+                        Duplicate
                       </button>
                       <button
                         type="button"
