@@ -106,7 +106,7 @@ describe("CloudExportHub", () => {
       status: "completed"
     });
     await waitFor(() => expect(processor).toHaveBeenCalledTimes(1));
-    expect(await screen.findByText(/finance-team@example.com/i)).toBeInTheDocument();
+    expect(await screen.findByText(/finance-team@example.com • 2 records/i)).toBeInTheDocument();
   });
 
   it("updates the schedule summary when automation is enabled", async () => {

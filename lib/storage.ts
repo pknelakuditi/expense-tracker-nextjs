@@ -1,3 +1,4 @@
+import { DEFAULT_CLOUD_EXPORT_SCHEDULE } from "@/lib/cloud-export";
 import { CloudExportHistoryEntry, CloudExportSchedule, Expense } from "@/lib/types";
 
 const STORAGE_KEY = "expense-tracker-records-v1";
@@ -84,38 +85,20 @@ export const setStoredCloudExportHistory = (entries: CloudExportHistoryEntry[]):
 
 export const getStoredCloudExportSchedule = (): CloudExportSchedule => {
   if (typeof window === "undefined") {
-    return {
-      enabled: false,
-      frequency: "weekly",
-      destination: "email",
-      templateId: "tax-report",
-      timeLabel: "Every Friday at 8:00 AM"
-    };
+    return DEFAULT_CLOUD_EXPORT_SCHEDULE;
   }
 
   const raw = localStorage.getItem(CLOUD_EXPORT_SCHEDULE_KEY);
 
   if (!raw) {
-    return {
-      enabled: false,
-      frequency: "weekly",
-      destination: "email",
-      templateId: "tax-report",
-      timeLabel: "Every Friday at 8:00 AM"
-    };
+    return DEFAULT_CLOUD_EXPORT_SCHEDULE;
   }
 
   try {
     const parsed = JSON.parse(raw) as CloudExportSchedule;
     return parsed;
   } catch {
-    return {
-      enabled: false,
-      frequency: "weekly",
-      destination: "email",
-      templateId: "tax-report",
-      timeLabel: "Every Friday at 8:00 AM"
-    };
+    return DEFAULT_CLOUD_EXPORT_SCHEDULE;
   }
 };
 
