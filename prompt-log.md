@@ -365,3 +365,43 @@ Resulting commit(s):
 Better prompt:
 
 - "Commit the `docs/architecture.md` cleanup as a focused documentation change reflecting the current `master` branch only."
+
+### 2026-03-18
+
+Adopted logged prompt:
+
+> Treat `git add` and `git commit -m` as pre-approved for this repository going forward, and only stop for destructive git operations or unusual branch or remote changes.
+
+Original prompt:
+
+> give permission to codex to do git add on any files and commit without constantly asking about it for this project ever again
+>
+> Yes please
+
+Resulting commit(s):
+
+- No commit
+
+Better prompt:
+
+- "Treat `git add` and `git commit -m` as pre-approved for this repository going forward, and only stop for destructive git operations or unusual branch or remote changes."
+
+### 2026-03-18
+
+Adopted logged prompt:
+
+> Commit the documented repository workflow preference updates for automatic improved-prompt logging and pre-approved standard git staging and commits, keeping unrelated `.gitignore` changes out of the commit.
+
+Original prompt:
+
+> commit
+>
+> yes, actually always commit improved prompt as well, no need to ask about it
+
+Resulting commit(s):
+
+- Pending commit in current working tree
+
+Better prompt:
+
+- "Commit the documented repository workflow preference updates for automatic improved-prompt logging and pre-approved standard git staging and commits, keeping unrelated `.gitignore` changes out of the commit."

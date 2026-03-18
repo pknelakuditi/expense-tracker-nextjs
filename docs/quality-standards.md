@@ -72,11 +72,14 @@ If any of these are not run, document why.
 - Keep branch-analysis documents current if they drive future decisions
 - Preserve project-specific collaboration preferences in shared repo docs so future sessions and different models can follow them
 - Before committing, suggest a better prompt when one is available
-- Before committing, ask whether the improved prompt should be documented in `prompt-log.md` instead of the user's original wording
-- If the user says yes, record the improved prompt as the adopted prompt in `prompt-log.md` before creating the commit
+- Before committing, record the improved prompt as the adopted prompt in `prompt-log.md` when one is available
+- Do not stop to ask whether the improved prompt should replace the original wording unless the user explicitly changes this workflow later
 
 ## Commit Standards
 
 - Keep commits focused
 - Avoid mixing unrelated doc, feature, and refactor changes
 - Mention the architectural intent when the change is a structural refactor
+- Treat `git add` and `git commit -m` as pre-approved for this repository
+- Do not stop for conversational confirmation before standard staging or focused commits
+- Still stop for destructive or high-risk git operations such as branch deletion, force pushes, resets, rebases, or remote history rewrites unless explicitly requested
